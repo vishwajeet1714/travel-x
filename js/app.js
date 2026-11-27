@@ -301,7 +301,7 @@ $("#langBtn").onclick=()=>{
 applySiteLanguage();
 document.querySelectorAll("[data-plan]").forEach(b=>b.addEventListener("click",()=>handlePlanAction(b.dataset.plan)));
 init();
-
+window.refreshCommunityPlaces?.();
 
 /* Itinerary builder */
 let tripStops=[];
