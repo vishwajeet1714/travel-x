@@ -479,19 +479,12 @@ initTripBuilder();
           if(data?.publicUrl) imageUrls.push(data.publicUrl);
         }
 
-        const {data,error}=await window.MH_SUPABASE_CLIENT.from("community_places").insert({
+        const {error}=await window.MH_SUPABASE_CLIENT.from("community_places").insert({
           id:numericId,name,district,category,duration,description:desc,map_query,
-          image_url:imageUrls[0]||"",images:imageUrls,status:"approved"
-        }).select().single();
-        if(error) throw error;
-
-        if(data) places.push({
-          id:Number(data.id),en:data.name,name:data.name,marathi:data.name,
-          district:data.district,category:data.category,type:data.category,best:"Check locally",
-          duration:data.duration||"1 day",desc:data.description||desc,lat:null,lng:null,nearby:[],
-          image:(data.images&&data.images[0])||data.image_url||"",images:data.images||[],
-          map_query:data.map_query||mapQuery,userAdded:true,community:true
+          image_url:imageUrls[0]||"",images:imageUrls,status:"pending"
         });
+        if(error) throw error;
+        alert("Thank you! Your destination has been submitted and is waiting for admin approval.");
       }else{
         const images=[];
         for(const file of selectedFiles) images.push(await resizeImage(file));
