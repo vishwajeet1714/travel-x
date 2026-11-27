@@ -480,7 +480,7 @@ initTripBuilder();
         }
 
         const {error}=await window.MH_SUPABASE_CLIENT.from("community_places").insert({
-          id:numericId,name,district,category,duration,description:desc,map_query,
+          id:numericId,name,district,category,duration,description:desc,map_query:mapQuery,
           image_url:imageUrls[0]||"",images:imageUrls,status:"pending"
         });
         if(error) throw error;
